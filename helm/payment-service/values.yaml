@@ -1,0 +1,20 @@
+replicaCount: 2
+
+image:
+  repository: <ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/payment-service
+  tag: latest
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+ingress:
+  enabled: true
+  host: payment.example.com
+
+serviceAccount:
+  name: payment-service-sa
+
+secret:
+  name: payment-service-secret
